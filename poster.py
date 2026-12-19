@@ -1,0 +1,105 @@
+"""Kiss Kiss auto-poster.
+
+Runs on a schedule (GitHub Actions, hourly). Posts every entry in posts.json whose
+status is "approved", whose date/time (Los Angeles time) has arrived, and that has
+not been posted yet. Uses Instagram's official Content Publishing API
+(Instagram API with Instagram Login, host graph.instagram.com).
+
+Environment:
+  IG_TOKEN        long-lived Instagram user access token (secret)
+  IG_USER_ID      Instagram professional account id (optional; looked up via /me)
+  IMAGE_BASE_URL  public base URL the images are served from
+                  (e.g. https://raw.githubusercontent.com/<user>/<repo>/main/)
+  API_VERSION     default v27.0
+  DRY_RUN         "1" to print what would be posted without posting
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+QUEUE = os.path.join(HERE, "posts.json")
+TZ = ZoneInfo("America/Los_Angeles")
+API = f"https://graph.instagram.com/{os.environ.get('API_VERSION', 'v27.0')}"
+TOKEN = os.environ.get("IG_TOKEN", "")
+BASE_URL = os.environ.get("IMAGE_BASE_URL", "").rstrip("/") + "/"
+DRY_RUN = os.environ.get("DRY_RUN") == "1"
+
+
+def call(method, path, params):
+    params = dict(params, access_token=TOKEN)
+    data = urllib.parse.urlencode(params).encode()
+    if method == "GET":
+        req = urllib.request.Request(f"{API}/{path}?{data.decode()}")
+    else:
+        req = urllib.request.Request(f"{API}/{path}", data=data, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")
+        raise RuntimeError(f"{method} {path} failed ({e.code}): {body}") from None
+
+
+def due(post, now):
+    when = datetime.fromisoformat(f"{post['date']}T{post.get('time', '11:00')}").replace(tzinfo=TZ)
+    return post.get("status") == "approved" and not post.get("instagram_id") and when <= now
+
+
+def publish(user_id, post):
+    image_url = BASE_URL + post["image"]
+    container = call("POST", f"{user_id}/media", {"image_url": image_url, "caption": post["caption"]})["id"]
+    for _ in range(10):  # wait for Instagram to fetch the image (poll every 30s, up to 5 min)
+        status = call("GET", container, {"fields": "status_code"}).get("status_code")
+        if status == "FINISHED":
+            break
+        if status in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"container {container} status {status}")
+        time.sleep(30)
+    else:
+        raise RuntimeError(f"container {container} never finished")
+    return call("POST", f"{user_id}/media_publish", {"creation_id": container})["id"]
+
+
+def main():
+    with open(QUEUE, encoding="utf-8") as f:
+        posts = json.load(f)
+    now = datetime.now(TZ)
+    todo = [p for p in posts if due(p, now)]
+    print(f"{now:%Y-%m-%d %H:%M %Z}: {len(todo)} post(s) due")
+    if not todo:
+        return 0
+    if DRY_RUN:
+        for p in todo:
+            print(f"  would post {p['id']}: {BASE_URL + p['image']}")
+        return 0
+    if not TOKEN:
+        print("IG_TOKEN is not set", file=sys.stderr)
+        return 1
+    user_id = os.environ.get("IG_USER_ID") or call("GET", "me", {"fields": "user_id"})["user_id"]
+
+    failures = 0
+    for p in todo:
+        try:
+            p["instagram_id"] = publish(user_id, p)
+            p["status"] = "posted"
+            p["posted_at"] = datetime.now(TZ).isoformat(timespec="minutes")
+            print(f"  posted {p['id']} -> {p['instagram_id']}")
+        except Exception as e:  # keep going; record the error for the next look
+            failures += 1
+            p["last_error"] = str(e)[:500]
+            print(f"  FAILED {p['id']}: {e}", file=sys.stderr)
+        with open(QUEUE, "w", encoding="utf-8") as f:  # save after each post so nothing doubles
+            json.dump(posts, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
