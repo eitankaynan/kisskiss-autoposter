@@ -16,4 +16,4 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841445418700004"
-        run: python poster.py --check
+        run: python poster.py --check --analyze
