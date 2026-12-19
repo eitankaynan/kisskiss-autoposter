@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-21-jesse-carousel",
+    "date": "2026-12-21",
+    "time": "11:00",
+    "artist": "Jesse",
+    "status": "approved",
+    "images": [
+      "images/2026-12-21-jesse-1-portrait.jpg",
+      "images/2026-12-21-jesse-2-compass.jpg",
+      "images/2026-12-21-jesse-3-roses.jpg",
+      "images/2026-12-21-jesse-4-floral.jpg",
+      "images/2026-12-21-jesse-5-bat.jpg"
+    ],
+    "caption": "Some work by our artist Jesse @jjtat2 🖤 That's him in the Kiss Kiss cap. Caps are available at the shop! DM Jesse or book through the link in bio.\n\n#kisskisstattoo #blackandgreytattoo #realismtattoo #tattooartist #tattooshop",
+    "instagram_id": null
+  },
+  {
     "id": "2026-12-22-megan-teapot",
     "date": "2026-12-22",
     "time": "11:00",
