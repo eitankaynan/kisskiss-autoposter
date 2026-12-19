@@ -3,14 +3,16 @@
 Runs on a schedule (GitHub Actions, hourly). Posts every entry in posts.json whose
 status is "approved", whose date/time (Los Angeles time) has arrived, and that has
 not been posted yet. Uses Instagram's official Content Publishing API
-(Instagram API with Instagram Login, host graph.instagram.com).
+(Instagram API via Facebook Login for Business, host graph.facebook.com,
+with a never-expiring system-user token).
 
 Environment:
   IG_TOKEN        long-lived Instagram user access token (secret)
-  IG_USER_ID      Instagram professional account id (optional; looked up via /me)
+  IG_USER_ID      Instagram professional account id (kisskisstattoo: 17841445418700004)
   IMAGE_BASE_URL  public base URL the images are served from
                   (e.g. https://raw.githubusercontent.com/<user>/<repo>/main/)
-  API_VERSION     default v27.0
+  API_HOST        default graph.facebook.com
+  API_VERSION     default v25.0
   DRY_RUN         "1" to print what would be posted without posting
 """
 import json
@@ -26,7 +28,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 QUEUE = os.path.join(HERE, "posts.json")
 TZ = ZoneInfo("America/Los_Angeles")
-API = f"https://graph.instagram.com/{os.environ.get('API_VERSION', 'v27.0')}"
+API = f"https://{os.environ.get('API_HOST', 'graph.facebook.com')}/{os.environ.get('API_VERSION', 'v25.0')}"
 TOKEN = os.environ.get("IG_TOKEN", "")
 BASE_URL = os.environ.get("IMAGE_BASE_URL", "").rstrip("/") + "/"
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
@@ -82,7 +84,7 @@ def main():
     if not TOKEN:
         print("IG_TOKEN is not set", file=sys.stderr)
         return 1
-    user_id = os.environ.get("IG_USER_ID") or call("GET", "me", {"fields": "user_id"})["user_id"]
+    user_id = os.environ.get("IG_USER_ID", "17841445418700004")
 
     failures = 0
     for p in todo:
