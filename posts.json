@@ -30,7 +30,7 @@
   "date": "2026-12-22",
   "time": "18:00",
   "artist": "Shop",
-  "status": "needs approval",
+  "status": "approved",
   "images": [
    "images/shop-d-180.jpg",
    "images/shop-a-1.jpg",
@@ -75,7 +75,7 @@
   "date": "2026-12-30",
   "time": "18:00",
   "artist": "Shop",
-  "status": "needs approval",
+  "status": "approved",
   "image": "images/shop-c-tiger.jpg",
   "caption": "Kiss Kiss bucket hat 🖤 Come see us at 2525 Main St.\n\n#kisskisstattoo #tattooshop #tattoomerch #latattoo #losangelestattoo"
  },
