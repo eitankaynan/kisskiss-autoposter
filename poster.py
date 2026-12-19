@@ -69,7 +69,25 @@ def publish(user_id, post):
     return call("POST", f"{user_id}/media_publish", {"creation_id": container})["id"]
 
 
+def check():
+    """Read-only test: confirm the token reaches the Kiss Kiss account. Posts nothing."""
+    user_id = os.environ.get("IG_USER_ID", "17841445418700004")
+    info = call("GET", user_id, {"fields": "username,media_count"})
+    print(f"Connected to @{info.get('username')} ({info.get('media_count')} posts). Nothing was posted.")
+    try:
+        lim = call("GET", f"{user_id}/content_publishing_limit", {"fields": "quota_usage,config"})
+        print("Publishing limit:", json.dumps(lim.get("data", lim)))
+    except Exception as e:
+        print("Could not read publishing limit:", e)
+    return 0
+
+
 def main():
+    if "--check" in sys.argv:
+        if not TOKEN:
+            print("IG_TOKEN is not set", file=sys.stderr)
+            return 1
+        return check()
     with open(QUEUE, encoding="utf-8") as f:
         posts = json.load(f)
     now = datetime.now(TZ)
