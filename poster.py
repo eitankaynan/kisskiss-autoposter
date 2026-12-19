@@ -54,18 +54,33 @@ def due(post, now):
     return post.get("status") == "approved" and not post.get("instagram_id") and when <= now
 
 
-def publish(user_id, post):
-    image_url = BASE_URL + post["image"]
-    container = call("POST", f"{user_id}/media", {"image_url": image_url, "caption": post["caption"]})["id"]
+def wait_ready(container):
     for _ in range(10):  # wait for Instagram to fetch the image (poll every 30s, up to 5 min)
         status = call("GET", container, {"fields": "status_code"}).get("status_code")
         if status == "FINISHED":
-            break
+            return
         if status in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"container {container} status {status}")
         time.sleep(30)
-    else:
-        raise RuntimeError(f"container {container} never finished")
+    raise RuntimeError(f"container {container} never finished")
+
+
+def publish(user_id, post):
+    images = post.get("images") or [post["image"]]
+    if len(images) == 1:
+        container = call("POST", f"{user_id}/media",
+                         {"image_url": BASE_URL + images[0], "caption": post["caption"]})["id"]
+    else:  # carousel: one child container per image (2-10), then the parent
+        children = []
+        for img in images[:10]:
+            child = call("POST", f"{user_id}/media",
+                         {"image_url": BASE_URL + img, "is_carousel_item": "true"})["id"]
+            wait_ready(child)
+            children.append(child)
+        container = call("POST", f"{user_id}/media",
+                         {"media_type": "CAROUSEL", "children": ",".join(children),
+                          "caption": post["caption"]})["id"]
+    wait_ready(container)
     return call("POST", f"{user_id}/media_publish", {"creation_id": container})["id"]
 
 
@@ -97,7 +112,7 @@ def main():
         return 0
     if DRY_RUN:
         for p in todo:
-            print(f"  would post {p['id']}: {BASE_URL + p['image']}")
+            print(f"  would post {p['id']}: {[BASE_URL + i for i in (p.get('images') or [p['image']])]}")
         return 0
     if not TOKEN:
         print("IG_TOKEN is not set", file=sys.stderr)
