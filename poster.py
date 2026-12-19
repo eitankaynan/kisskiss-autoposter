@@ -97,12 +97,53 @@ def check():
     return 0
 
 
+def analyze():
+    """Read-only: when did past posts go up, and how did they do? Prints engagement by weekday/hour (LA)."""
+    from collections import defaultdict
+    user_id = os.environ.get("IG_USER_ID", "17841445418700004")
+    rows, after = [], None
+    while len(rows) < 200:
+        params = {"fields": "timestamp,like_count,comments_count,media_type,media_product_type", "limit": 50}
+        if after:
+            params["after"] = after
+        page = call("GET", f"{user_id}/media", params)
+        rows += page.get("data", [])
+        after = page.get("paging", {}).get("cursors", {}).get("after")
+        if not page.get("paging", {}).get("next"):
+            break
+    print(f"Analyzed {len(rows)} posts")
+    by_day, by_hour = defaultdict(list), defaultdict(list)
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    for r in rows:
+        t = datetime.fromisoformat(r["timestamp"].replace("+0000", "+00:00")).astimezone(TZ)
+        score = r.get("like_count", 0) + 3 * r.get("comments_count", 0)
+        by_day[t.weekday()].append(score)
+        by_hour[t.hour].append(score)
+    avg = lambda xs: sum(xs) / len(xs)
+    print("By weekday (LA): posts, avg likes+3*comments")
+    for d in range(7):
+        if by_day[d]:
+            print(f"  {days[d]}: {len(by_day[d]):3d}  {avg(by_day[d]):7.1f}")
+    print("By hour posted (LA): posts, avg likes+3*comments")
+    for h in range(24):
+        if by_hour[h]:
+            print(f"  {h:02d}:00 {len(by_hour[h]):3d}  {avg(by_hour[h]):7.1f}")
+    recent = rows[:20]
+    print("Last 20 posts:")
+    for r in recent:
+        t = datetime.fromisoformat(r["timestamp"].replace("+0000", "+00:00")).astimezone(TZ)
+        print(f"  {t:%a %b %d %H:%M}  {r.get('media_product_type','')}/{r.get('media_type','')}  "
+              f"likes {r.get('like_count',0)}  comments {r.get('comments_count',0)}")
+    return 0
+
+
 def main():
     if "--check" in sys.argv:
         if not TOKEN:
             print("IG_TOKEN is not set", file=sys.stderr)
             return 1
-        return check()
+        check()
+        return analyze() if "--analyze" in sys.argv else 0
     with open(QUEUE, encoding="utf-8") as f:
         posts = json.load(f)
     now = datetime.now(TZ)
