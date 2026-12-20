@@ -1,102 +1,103 @@
 [
- {
-  "id": "2026-12-21-jesse-carousel",
-  "date": "2026-12-19",
-  "time": "18:00",
-  "artist": "Jesse",
-  "status": "approved",
-  "images": [
-   "images/2026-12-21-jesse-1-portrait.jpg",
-   "images/2026-12-21-jesse-2-compass.jpg",
-   "images/2026-12-21-jesse-3-roses.jpg",
-   "images/2026-12-21-jesse-4-floral.jpg",
-   "images/2026-12-21-jesse-5-bat.jpg"
-  ],
-  "caption": "Some work by our artist Jesse @jjtat2 🖤 That's him in the Kiss Kiss cap. Caps are available at the shop! DM Jesse or book through the link in bio.\n\n#kisskisstattoo #blackandgreytattoo #realismtattoo #tattooartist #tattooshop",
-  "instagram_id": null
- },
- {
-  "id": "2026-12-22-megan-teapot",
-  "date": "2026-12-20",
-  "time": "18:00",
-  "artist": "Megan",
-  "status": "approved",
-  "image": "images/2026-12-22-megan-teapot.jpg",
-  "caption": "Teapot on legs by @selloutz ☕ Booking now, link in bio.\n\n#kisskisstattoo #blackworktattoo #illustrativetattoo #quirkytattoo #tattooart",
-  "instagram_id": null
- },
- {
-  "id": "2026-12-22-shop-carousel",
-  "date": "2026-12-22",
-  "time": "18:00",
-  "artist": "Shop",
-  "status": "approved",
-  "images": [
-   "images/shop-d-180.jpg",
-   "images/shop-a-1.jpg",
-   "images/shop-c-guitars.jpg",
-   "images/shop-e.jpg",
-   "images/shop-c-gallery.jpg"
-  ],
-  "caption": "Come hang out with us at 2525 Main St 🖤 Walk-ins welcome, or book through the link in bio.\n\n#kisskisstattoo #tattooshop #tattoostudio #latattoo #losangelestattoo"
- },
- {
-  "id": "2026-12-24-eitan-hammer-chisel",
-  "date": "2026-12-24",
-  "time": "18:00",
-  "artist": "Eitan",
-  "status": "approved",
-  "image": "images/2026-12-24-eitan-hammer-chisel.jpg",
-  "caption": "Hammer and chisel by @eitankaynan 🔨 Happy holidays from all of us at Kiss Kiss.\n\n#kisskisstattoo #finelinetattoo #microrealism #toolstattoo #tattooshop",
-  "instagram_id": null
- },
- {
-  "id": "2026-12-29-pandora-back",
-  "date": "2026-12-27",
-  "time": "18:00",
-  "artist": "Pandora",
-  "status": "approved",
-  "image": "images/2026-12-29-pandora-back.jpg",
-  "caption": "Only patience ✨ @lovergirltattoos_ is the queen of big pieces. Booking now, link in bio.\n\n#kisskisstattoo #ornamentaltattoo #dotworktattoo #finelinetattoo #backtattoo",
-  "instagram_id": null
- },
- {
-  "id": "2026-12-26-jesse-portrait",
-  "date": "2026-12-29",
-  "time": "18:00",
-  "artist": "Jesse",
-  "status": "approved",
-  "image": "images/2026-12-26-jesse-portrait.jpg",
-  "caption": "Fresh black and grey from @jjtat2 🖤 DM or link in bio to book.\n\n#kisskisstattoo #blackandgreytattoo #realismtattoo #religioustattoo #tattooartist",
-  "instagram_id": null
- },
- {
-  "id": "2026-12-30-shop-bucket-hat",
-  "date": "2026-12-30",
-  "time": "18:00",
-  "artist": "Shop",
-  "status": "approved",
-  "image": "images/shop-c-tiger.jpg",
-  "caption": "Kiss Kiss bucket hat 🖤 Come see us at 2525 Main St.\n\n#kisskisstattoo #tattooshop #tattoomerch #latattoo #losangelestattoo"
- },
- {
-  "id": "2026-12-31-megan-dagger-heart",
-  "date": "2026-12-31",
-  "time": "18:00",
-  "artist": "Megan",
-  "status": "approved",
-  "image": "images/2026-12-31-megan-dagger-heart.jpg",
-  "caption": "Dagger and heart by @selloutz 🗡️❤️ New year, new ink. Link in bio to book.\n\n#kisskisstattoo #traditionaltattoo #daggertattoo #hearttattoo #americantraditional",
-  "instagram_id": null
- },
- {
-  "id": "2027-01-02-eitan-la",
-  "date": "2027-01-02",
-  "time": "18:00",
-  "artist": "Eitan",
-  "status": "approved",
-  "image": "images/2027-01-02-eitan-la.jpg",
-  "caption": "LA by @eitankaynan 🌴 Walk-ins daily at 2525 Main St.\n\n#kisskisstattoo #latattoo #scripttattoo #losangelestattoo #finelinetattoo",
-  "instagram_id": null
- }
+  {
+    "id": "2026-12-21-jesse-carousel",
+    "date": "2026-12-19",
+    "time": "18:00",
+    "artist": "Jesse",
+    "status": "posted",
+    "images": [
+      "images/2026-12-21-jesse-1-portrait.jpg",
+      "images/2026-12-21-jesse-2-compass.jpg",
+      "images/2026-12-21-jesse-3-roses.jpg",
+      "images/2026-12-21-jesse-4-floral.jpg",
+      "images/2026-12-21-jesse-5-bat.jpg"
+    ],
+    "caption": "Some work by our artist Jesse @jjtat2 🖤 That's him in the Kiss Kiss cap. Caps are available at the shop! DM Jesse or book through the link in bio.\n\n#kisskisstattoo #blackandgreytattoo #realismtattoo #tattooartist #tattooshop",
+    "instagram_id": "18132038194667908",
+    "posted_at": "2026-12-19T18:59-08:00"
+  },
+  {
+    "id": "2026-12-22-megan-teapot",
+    "date": "2026-12-20",
+    "time": "18:00",
+    "artist": "Megan",
+    "status": "approved",
+    "image": "images/2026-12-22-megan-teapot.jpg",
+    "caption": "Teapot on legs by @selloutz ☕ Booking now, link in bio.\n\n#kisskisstattoo #blackworktattoo #illustrativetattoo #quirkytattoo #tattooart",
+    "instagram_id": null
+  },
+  {
+    "id": "2026-12-22-shop-carousel",
+    "date": "2026-12-22",
+    "time": "18:00",
+    "artist": "Shop",
+    "status": "approved",
+    "images": [
+      "images/shop-d-180.jpg",
+      "images/shop-a-1.jpg",
+      "images/shop-c-guitars.jpg",
+      "images/shop-e.jpg",
+      "images/shop-c-gallery.jpg"
+    ],
+    "caption": "Come hang out with us at 2525 Main St 🖤 Walk-ins welcome, or book through the link in bio.\n\n#kisskisstattoo #tattooshop #tattoostudio #latattoo #losangelestattoo"
+  },
+  {
+    "id": "2026-12-24-eitan-hammer-chisel",
+    "date": "2026-12-24",
+    "time": "18:00",
+    "artist": "Eitan",
+    "status": "approved",
+    "image": "images/2026-12-24-eitan-hammer-chisel.jpg",
+    "caption": "Hammer and chisel by @eitankaynan 🔨 Happy holidays from all of us at Kiss Kiss.\n\n#kisskisstattoo #finelinetattoo #microrealism #toolstattoo #tattooshop",
+    "instagram_id": null
+  },
+  {
+    "id": "2026-12-29-pandora-back",
+    "date": "2026-12-27",
+    "time": "18:00",
+    "artist": "Pandora",
+    "status": "approved",
+    "image": "images/2026-12-29-pandora-back.jpg",
+    "caption": "Only patience ✨ @lovergirltattoos_ is the queen of big pieces. Booking now, link in bio.\n\n#kisskisstattoo #ornamentaltattoo #dotworktattoo #finelinetattoo #backtattoo",
+    "instagram_id": null
+  },
+  {
+    "id": "2026-12-26-jesse-portrait",
+    "date": "2026-12-29",
+    "time": "18:00",
+    "artist": "Jesse",
+    "status": "approved",
+    "image": "images/2026-12-26-jesse-portrait.jpg",
+    "caption": "Fresh black and grey from @jjtat2 🖤 DM or link in bio to book.\n\n#kisskisstattoo #blackandgreytattoo #realismtattoo #religioustattoo #tattooartist",
+    "instagram_id": null
+  },
+  {
+    "id": "2026-12-30-shop-bucket-hat",
+    "date": "2026-12-30",
+    "time": "18:00",
+    "artist": "Shop",
+    "status": "approved",
+    "image": "images/shop-c-tiger.jpg",
+    "caption": "Kiss Kiss bucket hat 🖤 Come see us at 2525 Main St.\n\n#kisskisstattoo #tattooshop #tattoomerch #latattoo #losangelestattoo"
+  },
+  {
+    "id": "2026-12-31-megan-dagger-heart",
+    "date": "2026-12-31",
+    "time": "18:00",
+    "artist": "Megan",
+    "status": "approved",
+    "image": "images/2026-12-31-megan-dagger-heart.jpg",
+    "caption": "Dagger and heart by @selloutz 🗡️❤️ New year, new ink. Link in bio to book.\n\n#kisskisstattoo #traditionaltattoo #daggertattoo #hearttattoo #americantraditional",
+    "instagram_id": null
+  },
+  {
+    "id": "2027-01-02-eitan-la",
+    "date": "2027-01-02",
+    "time": "18:00",
+    "artist": "Eitan",
+    "status": "approved",
+    "image": "images/2027-01-02-eitan-la.jpg",
+    "caption": "LA by @eitankaynan 🌴 Walk-ins daily at 2525 Main St.\n\n#kisskisstattoo #latattoo #scripttattoo #losangelestattoo #finelinetattoo",
+    "instagram_id": null
+  }
 ]
