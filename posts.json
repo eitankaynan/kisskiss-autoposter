@@ -32,7 +32,7 @@
     "date": "2026-12-22",
     "time": "18:00",
     "artist": "Shop",
-    "status": "approved",
+    "status": "posted",
     "images": [
       "images/shop-d-180.jpg",
       "images/shop-a-1.jpg",
@@ -40,7 +40,9 @@
       "images/shop-e.jpg",
       "images/shop-c-gallery.jpg"
     ],
-    "caption": "Come hang out with us at 2525 Main St 🖤 Walk-ins welcome, or book through the link in bio.\n\n#kisskisstattoo #tattooshop #tattoostudio #latattoo #losangelestattoo"
+    "caption": "Come hang out with us at 2525 Main St 🖤 Walk-ins welcome, or book through the link in bio.\n\n#kisskisstattoo #tattooshop #tattoostudio #latattoo #losangelestattoo",
+    "instagram_id": "18081284597738309",
+    "posted_at": "2026-12-22T19:05-08:00"
   },
   {
     "id": "2026-12-24-eitan-hammer-chisel",
