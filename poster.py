@@ -54,8 +54,8 @@ def due(post, now):
     return post.get("status") == "approved" and not post.get("instagram_id") and when <= now
 
 
-def wait_ready(container):
-    for _ in range(10):  # wait for Instagram to fetch the image (poll every 30s, up to 5 min)
+def wait_ready(container, tries=10):
+    for _ in range(tries):  # wait for Instagram to fetch the media (poll every 30s)
         status = call("GET", container, {"fields": "status_code"}).get("status_code")
         if status == "FINISHED":
             return
@@ -66,6 +66,12 @@ def wait_ready(container):
 
 
 def publish(user_id, post):
+    if post.get("video"):  # reel, shared to the feed too; videos take longer to process (up to 15 min)
+        container = call("POST", f"{user_id}/media",
+                         {"media_type": "REELS", "video_url": BASE_URL + post["video"],
+                          "caption": post["caption"], "share_to_feed": "true"})["id"]
+        wait_ready(container, tries=30)
+        return call("POST", f"{user_id}/media_publish", {"creation_id": container})["id"]
     images = post.get("images") or [post["image"]]
     if len(images) == 1:
         container = call("POST", f"{user_id}/media",
@@ -153,7 +159,7 @@ def main():
         return 0
     if DRY_RUN:
         for p in todo:
-            print(f"  would post {p['id']}: {[BASE_URL + i for i in (p.get('images') or [p['image']])]}")
+            print(f"  would post {p['id']}: {[BASE_URL + i for i in ([p['video']] if p.get('video') else (p.get('images') or [p['image']]))]}")
         return 0
     if not TOKEN:
         print("IG_TOKEN is not set", file=sys.stderr)
