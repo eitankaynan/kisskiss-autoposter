@@ -90,6 +90,16 @@ def publish(user_id, post):
     return call("POST", f"{user_id}/media_publish", {"creation_id": container})["id"]
 
 
+def test_video(path):
+    """Ask Instagram to process a video without publishing it (the container expires unused)."""
+    user_id = os.environ.get("IG_USER_ID", "17841445418700004")
+    container = call("POST", f"{user_id}/media",
+                     {"media_type": "REELS", "video_url": BASE_URL + path, "caption": "test"})["id"]
+    wait_ready(container, tries=30)
+    print(f"Instagram processed {path} fine (container {container}). Nothing was published.")
+    return 0
+
+
 def check():
     """Read-only test: confirm the token reaches the Kiss Kiss account. Posts nothing."""
     user_id = os.environ.get("IG_USER_ID", "17841445418700004")
@@ -149,6 +159,8 @@ def main():
             print("IG_TOKEN is not set", file=sys.stderr)
             return 1
         check()
+        if os.environ.get("TEST_VIDEO"):
+            return test_video(os.environ["TEST_VIDEO"])
         return analyze() if "--analyze" in sys.argv else 0
     with open(QUEUE, encoding="utf-8") as f:
         posts = json.load(f)
