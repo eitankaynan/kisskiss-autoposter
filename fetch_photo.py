@@ -4,6 +4,7 @@ size them for Instagram and save them under images/.
 Usage: python fetch_photo.py "ID=name.jpg@center; ID2=name2.jpg@keep; ..."
   center: 0-1 vertical (or horizontal for wide photos) crop center for a 4:5 crop (default 0.5)
   keep:   keep the photo's own shape (only if it is between 4:5 and 1.91:1), resized to 1080 wide
+  full:   keep the photo as downloaded (up to 3000 wide), for banners and covers
 """
 import io
 import sys
@@ -12,8 +13,8 @@ import urllib.request
 from PIL import Image, ImageOps
 
 
-def fetch(file_id):
-    url = f"https://drive.google.com/thumbnail?id={file_id}&sz=w2400"
+def fetch(file_id, size=2400):
+    url = f"https://drive.google.com/thumbnail?id={file_id}&sz=w{size}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return ImageOps.exif_transpose(Image.open(io.BytesIO(r.read()))).convert("RGB")
@@ -40,9 +41,11 @@ elif len(sys.argv) == 4 and "=" not in sys.argv[1]:
 for spec in [s.strip() for s in specs.split(";") if s.strip()]:
     file_id, rest = spec.split("=", 1)
     name, _, mode = rest.partition("@")
-    img = fetch(file_id.strip())
+    img = fetch(file_id.strip(), 3000 if mode.strip() == "full" else 2400)
     print(f"{name}: downloaded {img.size[0]}x{img.size[1]}")
-    if mode.strip() == "keep":
+    if mode.strip() == "full":
+        pass
+    elif mode.strip() == "keep":
         w, h = img.size
         img = img.resize((1080, round(1080 * h / w)), Image.LANCZOS)
     else:
