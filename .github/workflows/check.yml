@@ -1,8 +1,14 @@
 name: Check Instagram connection
 
 # Read-only: confirms the token reaches @kisskisstattoo. Never posts.
+# Optional: test_video makes Instagram process a video without publishing it.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_video:
+        description: "Optional: repo path of a video to test, e.g. videos/tt-01-shop-intro.mp4 (not published)"
+        required: false
+        default: ""
 
 jobs:
   check:
@@ -16,4 +22,6 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841445418700004"
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/
+          TEST_VIDEO: ${{ inputs.test_video }}
         run: python poster.py --check --analyze
